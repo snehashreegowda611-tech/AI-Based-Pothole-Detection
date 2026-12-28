@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+uploads/
+results/
+database/
+.streamlit/secrets.toml
+.env
+app_bachup.py
