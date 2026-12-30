@@ -1,4 +1,3 @@
-
 import streamlit as st
 import sqlite3
 import cv2
@@ -49,8 +48,8 @@ st.markdown("""
 
 /* Main application background */
 .stApp {
-    background-color: #101810;
-    color: #F3F8EF;
+    background: linear-gradient(135deg, #F5F2F8, #EAF3F1);
+    color: #454052;
 }
 
 /* Main content area */
@@ -61,18 +60,18 @@ st.markdown("""
 
 /* Sidebar */
 section[data-testid="stSidebar"] {
-    background: linear-gradient(180deg, #142414, #07130D);
-    border-right: 1px solid #344A2B;
+    background: linear-gradient(180deg, #E5E0F0, #DCEDE7);
+    border-right: 1px solid #C8D8D0;
 }
 
 /* Sidebar text */
 section[data-testid="stSidebar"] * {
-    color: #E8F5DC;
+    color: #514B60;
 }
 
 /* Main headings */
 h1, h2, h3 {
-    color: #D7FF91 !important;
+    color: #6B6282 !important;
     font-weight: 700;
 }
 
@@ -81,13 +80,13 @@ p, label {
     color: #D5E2D0;
 }
 
-/* Metric cards */
+/* Pastel metric cards */
 div[data-testid="stMetric"] {
-    background: linear-gradient(135deg, #263B27, #17251A);
-    border: 1px solid #526D3C;
+    background: linear-gradient(135deg, #DCEAF7, #E6E0F2);
+    border: 1px solid #C9D5E8;
     padding: 22px;
     border-radius: 16px;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.25);
+    box-shadow: 0 4px 15px rgba(100, 100, 130, 0.10);
 }
 
 /* Metric values */
@@ -97,43 +96,55 @@ div[data-testid="stMetricValue"] {
     font-weight: bold;
 }
 
-/* Buttons */
-.stButton > button {
-    background: linear-gradient(90deg, #A5E65A, #D2FF80);
-    color: #10200E;
-    border: none;
-    border-radius: 10px;
-    font-weight: bold;
-    padding: 10px 22px;
+/* Dark green buttons - always highlighted */
+.stButton > button,
+.stButton > button:hover,
+.stButton > button:focus,
+.stButton > button:active {
+    background: #006B3C !important;
+    background-color: #006B3C !important;
+    background-image: none !important;
+    color: #FFFFFF !important;
+    border: 1px solid #00A65A !important;
+    border-radius: 12px !important;
+    font-weight: bold !important;
+    opacity: 1 !important;
+    box-shadow: none !important;
 }
 
-.stButton > button:hover {
-    background: #E0FFAA;
-    color: #10200E;
-    border: none;
-}
-
-/* Input fields */
+/* Pastel input fields */
 .stTextInput input,
 .stNumberInput input {
-    background-color: #1D2C20;
-    color: white;
-    border: 1px solid #526D3C;
-    border-radius: 8px;
+    background-color: #FFFFFF;
+    color: #514B60;
+    border: 1px solid #C9D5E8;
+    border-radius: 10px;
 }
 
-/* File uploader */
+/* Black image and video upload areas */
 div[data-testid="stFileUploader"] {
-    background-color: #1A291C;
-    border: 1px dashed #9BCB57;
+    background-color: #000000 !important;
+    border: 1px solid #006B3C !important;
     border-radius: 14px;
     padding: 15px;
+    color: #FFFFFF !important;
 }
 
-/* Dataframes */
+div[data-testid="stFileUploader"] * {
+    color: #FFFFFF !important;
+}
+
+div[data-testid="stFileUploader"] button {
+    background-color: #000000 !important;
+    color: #FFFFFF !important;
+    border: 1px solid #006B3C !important;
+}
+/* Pastel dataframes */
 div[data-testid="stDataFrame"] {
-    border: 1px solid #526D3C;
+    background-color: #F3F0FA;
+    border: 1px solid #C9D5E8;
     border-radius: 12px;
+    padding: 8px;
 }
 
 /* Dividers */
@@ -155,12 +166,12 @@ st.markdown("""
 .stApp,
 [data-testid="stAppViewContainer"],
 [data-testid="stMain"] {
-    background: #101810 !important;
+    background: #000000 !important;
     color: #F3F8EF !important;
 }
 
 [data-testid="stHeader"] {
-    background: #101810 !important;
+    background: #000000 !important;
 }
 
 [data-testid="stMainBlockContainer"] {
@@ -173,10 +184,15 @@ st.markdown("""
     padding-bottom: 2rem;
 }
 
-/* Headings */
+/* Main headings - White */
 h1, h2, h3 {
-    color: #164734;
+    color: #FFFFFF !important;
     font-weight: 700;
+}
+
+/* Subheadings and supporting text - Lavender */
+.stMarkdown p {
+    color: #CDC1D9 !important;
 }
 
 /* Sidebar */
@@ -400,40 +416,170 @@ def save_detection(filename, count, confidence, result_image):
 # ==========================================
 
 st.sidebar.title("🚧 Navigation")
+def open_page(selected_page):
+    st.session_state["page"] = selected_page
+# TOP NAVIGATION BAR
+st.markdown("""
+<style>
 
-st.sidebar.markdown(
-    "### AI Pothole Detection"
-)
+/* Navigation container */
+div[data-testid="stRadio"] {
+    width: 100% !important;
+}
 
-page = st.sidebar.radio(
-    "Select Page",
+div[data-testid="stRadio"] > div {
+    width: 100% !important;
+}
+
+/* Center navigation buttons in one row */
+div[data-testid="stRadio"] [role="radiogroup"] {
+    display: flex !important;
+    flex-direction: row !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 18px !important;
+    width: 100% !important;
+    flex-wrap: nowrap !important;
+}
+
+/* Individual navigation buttons */
+div[data-testid="stRadio"] label {
+    background: #063D25 !important;
+    border: 2px solid #00C875 !important;
+    border-radius: 12px !important;
+    padding: 15px 22px !important;
+    margin: 0 !important;
+    min-width: 155px !important;
+    justify-content: center !important;
+    transition: 0.2s ease !important;
+}
+
+/* Navigation text */
+div[data-testid="stRadio"] label p {
+    color: white !important;
+    font-weight: bold !important;
+}
+
+/* Hide radio circles */
+div[data-testid="stRadio"] label > div:first-child {
+    display: none !important;
+}
+
+/* Hover effect */
+div[data-testid="stRadio"] label:hover {
+    background: #008C4A !important;
+    border-color: #00FF88 !important;
+}
+</style>
+""", unsafe_allow_html=True)
+
+page = st.radio(
+    "Navigation",
     [
+        "Home",
         "Dashboard",
         "Image Detection",
         "Video Detection",
-        "Pothole Map",
-        "About"
-    ]
+        "Pothole Map"
+    ],
+    horizontal=True,
+    key="page",
+    label_visibility="collapsed"
 )
-
 
 # ==========================================
 # MAIN HEADING
 # ==========================================
 
-st.title("🚧 AI-Based Pothole Detection System")
-
-st.caption(
-    "Smart Road Monitoring and Pothole Detection"
-)
-
-st.divider()
+if page != "Home":
+    st.divider()
+    st.title("AI-Based Pothole Detection System")
+    st.caption("Detect potholes using Artificial Intelligence")
+    st.divider()
 # ==========================================
 # DASHBOARD
 # ==========================================
 
-if page == "Dashboard":
+if page == "Home":
+    st.markdown("""
+<div style="
+    background: linear-gradient(135deg, #102719, #245638);
+    padding: 25px;
+    border-radius: 20px;
+    text-align: center;
+    border: 1px solid #8BC34A;
+">
+    <h1 style="color: #FFFFFF; font-size: 38px; margin: 0 0 5px 0; padding: 0;">
+        AI-Based Pothole Detection System
+    </h1>
+    <h1 style="color: #FFFFFF; font-size: 24px; margin: 0; padding: 0;">
+        Detects potholes using Artificial Intelligence
+    </h1>
+</div>
+""", unsafe_allow_html=True)
+    if "show_features" not in st.session_state:
+      st.session_state.show_features = False
+    st.markdown("## Welcome to Our Project")
 
+    st.write(
+        "Our AI-Based Pothole Detection System uses "
+        "the YOLOv11n deep learning model to identify "
+        "potholes from uploaded road images and videos. "
+        "It helps improve road safety through automated detection."
+    )
+    
+    if st.button("Get Started", key="get_started"):
+     st.session_state.show_features = True
+    if st.session_state.show_features:
+        st.markdown("## Explore Our Features")
+        col1, col2 = st.columns(2)
+
+        with col1:
+            with st.container(border=True):
+                st.subheader("📷 Image Detection")
+                st.write("Upload road images and detect potholes automatically.")
+                st.button(
+                    "Open Image Detection",
+                    key="home_image",
+                    on_click=open_page,
+                    args=("Image Detection",),
+                    use_container_width=True
+                )
+
+            with st.container(border=True):
+                st.subheader("🎥 Video Detection")
+                st.write("Analyze road videos and identify potholes.")
+                st.button(
+                    "Open Video Detection",
+                    key="home_video",
+                    on_click=open_page,
+                    args=("Video Detection",),
+                    use_container_width=True
+                )
+
+        with col2:
+            with st.container(border=True):
+                st.subheader("📍 Pothole Map")
+                st.write("View recorded pothole locations on an interactive map.")
+                st.button(
+                    "Open Pothole Map",
+                    key="home_map",
+                    on_click=open_page,
+                    args=("Pothole Map",),
+                    use_container_width=True
+                )
+
+            with st.container(border=True):
+                st.subheader("📊 Analytics Dashboard")
+                st.write("View pothole statistics and detection history.")
+                st.button(
+                    "Open Dashboard",
+                    key="home_dashboard",
+                    on_click=open_page,
+                    args=("Dashboard",),
+                    use_container_width=True
+                )
+elif page == "Dashboard":
     st.header("Dashboard Overview")
 
     st.caption(
@@ -484,7 +630,12 @@ if page == "Dashboard":
         FROM detections
         ORDER BY id DESC
     """, conn)
-
+    history["detection_date"] = (
+    pd.to_datetime(history["detection_date"], errors="coerce", utc=True)
+    .dt.tz_convert("Asia/Kolkata")
+    .dt.strftime("%d-%m-%Y %I:%M:%S %p")
+    )
+    
     conn.close()
 
     # ANALYTICS
@@ -515,7 +666,12 @@ if page == "Dashboard":
                     "Detection": "File"
                 },
                 color="pothole_count",
-                color_continuous_scale="Greens"
+                color_continuous_scale=[
+                    "#F2EAFB",
+                    "#DCCCF3",
+                    "#C6ADEB",
+                    "#AE91E1"
+                ]
             )
 
             fig1.update_layout(
@@ -528,9 +684,9 @@ if page == "Dashboard":
                     t=55,
                     b=70
                 ),
-                paper_bgcolor="rgba(0,0,0,0)",
-                plot_bgcolor="rgba(0,0,0,0)",
-                font=dict(color="#20352b")
+                paper_bgcolor="#F7F3FC",
+                plot_bgcolor="#F7F3FC",
+                font=dict(color="#514B60")
             )
 
             st.plotly_chart(
@@ -547,8 +703,12 @@ if page == "Dashboard":
                 names=["Images", "Videos"],
                 values=[images, videos],
                 hole=0.55,
-                title="Processed Files"
-            )
+                title="Processed Files",
+                color_discrete_sequence=[
+                "#C6ADEB",
+                "#A8DCC8"
+    ]
+)
 
             fig2.update_layout(
                 template="plotly_dark",
@@ -558,9 +718,9 @@ if page == "Dashboard":
                     t=55,
                     b=20
                 ),
-                paper_bgcolor="#17251A",
-                plot_bgcolor="#17251A",
-                font=dict(color="#20352b")
+                paper_bgcolor="#F7F3FC",
+                plot_bgcolor="#F7F3FC",
+                font=dict(color="#514B60")
             )
 
             st.plotly_chart(
@@ -601,6 +761,8 @@ if page == "Dashboard":
 # ==========================================
 
 elif page == "Image Detection":
+    if "pothole_count" not in st.session_state:
+     st.session_state.pothole_count = 0
 
     st.header("Image-Based Pothole Detection")
 
@@ -609,10 +771,14 @@ elif page == "Image Detection":
     )
 
     uploaded_file = st.file_uploader(
-        "Upload Road Image",
-        type=["jpg", "jpeg", "png"]
+        "Upload Road Image"
     )
-
+    
+    if uploaded_file is not None:
+     if not uploaded_file.name.lower().endswith((".jpg", ".jpeg", ".png")):
+        st.error("Unsupported file type! Please upload a JPG, JPEG or PNG image.")
+        st.stop()
+        
     if uploaded_file is not None:
 
         st.image(
@@ -642,12 +808,15 @@ elif page == "Image Detection":
 
                 results = model.predict(
                     source=str(input_path),
-                    conf=0.50,
+                    conf=0.20,
                     verbose=False
                 )
-
+                
                 result = results[0]
-
+                if len(result.boxes) == 0:
+                    save_detection(uploaded_file.name,0, 0.0, input_path)
+                    st.warning("No potholes detected! Please upload an image containing potholes.")
+                    st.stop()
                 annotated_image = result.orig_img.copy()
 
                 confidence_values = []
@@ -663,16 +832,33 @@ elif page == "Image Detection":
                     confidence = float(box.conf[0])
 
                     confidence_values.append(confidence)
+                        
+                    # Classify pothole using confidence percentage
+                    confidence_percent = confidence * 100
 
+                    if confidence_percent > 70:
+                        pothole_type = "Large Pothole"
+                        box_color = (0, 0, 255)
+
+                    elif confidence_percent > 40:
+                        pothole_type = "Medium Pothole"
+                        box_color = (0, 255, 255)
+
+                    else:
+                        pothole_type = "Small Pothole"
+                        box_color = (0, 255, 0)
+
+                    # Draw coloured bounding box
                     cv2.rectangle(
                         annotated_image,
                         (x1, y1),
                         (x2, y2),
-                        (0, 255, 0),
+                        box_color,
                         3
                     )
 
-                    label = f"Pothole {confidence:.2f}"
+                    # Display category and confidence
+                    label = f"{pothole_type} | {confidence_percent:.1f}%"
 
                     cv2.putText(
                         annotated_image,
@@ -680,72 +866,73 @@ elif page == "Image Detection":
                         (x1, max(y1 - 10, 25)),
                         cv2.FONT_HERSHEY_SIMPLEX,
                         0.8,
-                        (0, 255, 0),
+                        box_color,
                         2
                     )
 
-                # Calculate detection results
-                pothole_count = len(result.boxes)
-
-                avg_confidence = (
+            # Calculate detection results
+            pothole_count = len(result.boxes)
+            st.session_state.pothole_count = pothole_count
+            avg_confidence = (
                     sum(confidence_values) / len(confidence_values)
                     if confidence_values
                     else None
                 )
+            st.session_state.avg_confidence = avg_confidence
+                
+            # Save result image
+            output_path = RESULT_DIR / (
+                "detected_" + unique_id + ".jpg"
+            )
 
-                # Save result image
-                output_path = RESULT_DIR / (
-                    "detected_" + unique_id + ".jpg"
-                )
-
-                cv2.imwrite(
-                    str(output_path),
-                    annotated_image
-                )
+            cv2.imwrite(
+                str(output_path),
+                annotated_image
+            )
 
                 # Save information in SQLite
-                save_detection(
-                    uploaded_file.name,
-                    pothole_count,
-                    avg_confidence,
-                    output_path
-                )
+            save_detection(
+                uploaded_file.name,
+                pothole_count,
+                avg_confidence,
+                output_path
+            )
 
-                st.success(
-                    "Pothole detection completed successfully!"
-                )
+            st.success(
+                "Pothole detection completed successfully!"
+            )
 
-                st.subheader("Detection Results")
+            st.subheader("Detection Results")
 
-                col1, col2 = st.columns(2)
+            col1, col2 = st.columns(2)
 
-                col1.metric(
-                    "Total Potholes Detected",
-                    pothole_count
-                )
+            col1.metric(
+                "Total Potholes Detected",
+                st.session_state.pothole_count
+            )
 
-                col2.metric(
-                    "Average Confidence",
-                    f"{avg_confidence:.2f}"
-                    if avg_confidence is not None
-                    else "N/A"
-                )
+            col2.metric(
+                "Average Confidence",
+                f"{st.session_state.get('avg_confidence'):.2f}"
+                if st.session_state.get("avg_confidence") is not None
+                else "N/A"
+            )
 
                 # Convert BGR to RGB
-                display_image = cv2.cvtColor(
-                    annotated_image,
-                    cv2.COLOR_BGR2RGB
-                )
+            display_image = cv2.cvtColor(
+                annotated_image,
+                cv2.COLOR_BGR2RGB
+            )
 
-                st.image(
-                    display_image,
-                    caption="Detected Potholes",
-                    use_container_width=True
-                )
+            st.image(
+                display_image,
+                caption="Detected Potholes",
+                use_container_width=True
+            )
 
-                st.success(
-                    f"Result saved at: {output_path}"
-                )
+            st.success(
+                f"Result saved at: {output_path}"
+            )
                 # ==========================================
 # VIDEO DETECTION
 # ==========================================
@@ -759,10 +946,14 @@ elif page == "Video Detection":
     )
 
     uploaded_video = st.file_uploader(
-        "Upload Road Video",
-        type=["mp4", "avi", "mov"]
+        "Upload Road Video"
     )
-
+    
+    if uploaded_video is not None:
+     if not uploaded_video.name.lower().endswith((".mp4", ".avi", ".mov")):
+        st.error("Unsupported file type! Please upload an MP4, AVI or MOV video.")
+        st.stop()
+        
     if uploaded_video is not None:
 
         st.subheader("Original Video")
@@ -789,12 +980,14 @@ elif page == "Video Detection":
                     f.write(uploaded_video.getbuffer())
 
                 # Open video
-                cap = cv2.VideoCapture(str(input_path))
+                cap = cv2.VideoCapture(str(input_path),cv2.CAP_FFMPEG)
+                
 
                 if not cap.isOpened():
 
                     st.error("Unable to open video.")
-
+                    st.stop()
+                    
                 else:
 
                     fps = cap.get(cv2.CAP_PROP_FPS)
@@ -805,7 +998,7 @@ elif page == "Video Detection":
                     width = int(
                         cap.get(cv2.CAP_PROP_FRAME_WIDTH)
                     )
-
+                    
                     height = int(
                         cap.get(cv2.CAP_PROP_FRAME_HEIGHT)
                     )
@@ -813,8 +1006,12 @@ elif page == "Video Detection":
                     total_frames = int(
                         cap.get(cv2.CAP_PROP_FRAME_COUNT)
                     )
-
-                    # Temporary AVI output
+                    st.write("Video width:", width)
+                    st.write("Video height:", height)
+                    st.write("Total frames:", total_frames)
+                    
+                  
+                        # Temporary AVI output
                     temp_video_path = RESULT_DIR / (
                         "temp_video_" + unique_id + ".avi"
                     )
@@ -850,23 +1047,25 @@ elif page == "Video Detection":
                     frame_count = 0
 
                     progress = st.progress(0)
+                    detection_status = st.empty()
 
                     # Process every video frame
                     while True:
-
                         ret, frame = cap.read()
 
                         if not ret:
-                            break
-
+                          break
+                      
                         results = model.predict(
                             source=frame,
-                            conf=0.50,
+                            conf=0.10,
+                            iou=0.5,
+                            imgsz=1280,
+                            max_det=100,
                             verbose=False
                         )
 
                         result = results[0]
-
                         annotated_frame = frame.copy()
 
                         current_count = len(result.boxes)
@@ -876,170 +1075,181 @@ elif page == "Video Detection":
                             current_count
                         )
 
-                        # Draw green bounding boxes
+                        height, width = frame.shape[:2]
+                        frame_area = width * height
+
                         for box in result.boxes:
 
                             x1, y1, x2, y2 = map(
                                 int,
-                                box.xyxy[0]
+                                box.xyxy[0].tolist()
                             )
 
                             confidence = float(box.conf[0])
-
                             confidence_values.append(confidence)
+
+                            box_area = max(0, x2 - x1) * max(0, y2 - y1)
+                            area_percent = (box_area / frame_area) * 100
+
+                            # Approximate visual size classification
+                            if area_percent >= 5:
+                                pothole_type = "Large"
+                                box_color = (0, 0, 255)       # Red
+
+                            elif area_percent >= 1:
+                                pothole_type = "Medium"
+                                box_color = (0, 255, 255)     # Yellow
+
+                            else:
+                                pothole_type = "Small"
+                                box_color = (0, 255, 0)       # Green
 
                             cv2.rectangle(
                                 annotated_frame,
                                 (x1, y1),
                                 (x2, y2),
-                                (0, 255, 0),
+                                box_color,
                                 3
                             )
 
-                            label = f"Pothole {confidence:.2f}"
+                            label = f"{pothole_type} | {confidence * 100:.1f}%"
 
                             cv2.putText(
                                 annotated_frame,
                                 label,
                                 (x1, max(y1 - 10, 25)),
                                 cv2.FONT_HERSHEY_SIMPLEX,
-                                0.8,
-                                (0, 255, 0),
+                                0.6,
+                                box_color,
                                 2
                             )
 
-                        writer.write(annotated_frame)
+                        detection_status.write(
+                            f"Potholes detected in current frame: {current_count}"
+                        )
 
+                        writer.write(annotated_frame)
                         frame_count += 1
 
                         if total_frames > 0:
-
                             progress.progress(
-                                min(
-                                    frame_count / total_frames,
-                                    1.0
-                                )
+                                min(frame_count / total_frames, 1.0)
                             )
+            # Release video resources
+            cap.release()
+           
+            writer.release()
 
-                    # Release video resources
-                    cap.release()
-                    writer.release()
+            progress.empty()
 
-                    progress.empty()
+            # Check processed video
+            if (
+                    not temp_video_path.exists()
+                    or temp_video_path.stat().st_size == 0
+                    or frame_count == 0
+                ):
 
-                    # Check processed video
-                    if (
-                        not temp_video_path.exists()
-                        or temp_video_path.stat().st_size == 0
-                        or frame_count == 0
-                    ):
-
-                        st.error(
-                            "No processed video frames were saved."
-                        )
-
-                        st.stop()
-
-                    # Convert AVI to browser-compatible MP4
-                    try:
-
-                        ffmpeg_path = imageio_ffmpeg.get_ffmpeg_exe()
-
-                        command = [
-                            ffmpeg_path,
-                            "-y",
-                            "-i", str(temp_video_path),
-                            "-c:v", "libx264",
-                            "-pix_fmt", "yuv420p",
-                            "-movflags", "+faststart",
-                            "-an",
-                            str(output_path)
-                        ]
-
-                        subprocess.run(
-                            command,
-                            check=True,
-                            capture_output=True,
-                            text=True
-                        )
-
-                    except subprocess.CalledProcessError as e:
-
-                        st.error("Video conversion failed.")
-
-                        st.code(e.stderr[-2000:])
-
-                        st.stop()
-
-                    # Remove temporary AVI
-                    temp_video_path.unlink(missing_ok=True)
-
-                    # Check final video
-                    if (
-                        not output_path.exists()
-                        or output_path.stat().st_size == 0
-                    ):
-
-                        st.error(
-                            "Final processed video is empty."
-                        )
-
-                        st.stop()
-
-                    # Calculate average confidence
-                    avg_confidence = (
-                        sum(confidence_values)
-                        / len(confidence_values)
-                        if confidence_values
-                        else None
+                    st.error(
+                        "No processed video frames were saved."
                     )
 
-                    # Save results in SQLite
-                    save_detection(
-                        uploaded_video.name,
-                        max_pothole_count,
-                        avg_confidence,
-                        output_path
+                    st.stop()
+
+                # Convert AVI to browser-compatible MP4
+            try:
+
+                    ffmpeg_path = imageio_ffmpeg.get_ffmpeg_exe()
+
+                    command = [
+                        ffmpeg_path,
+                        "-y",
+                        "-i", str(temp_video_path),
+                        "-c:v", "libx264",
+                        "-preset", "ultrafast",
+                        "-crf", "23",
+                        "-pix_fmt", "yuv420p",
+                        "-movflags", "+faststart",
+                        "-an",
+                        str(output_path)
+                    ]
+
+                    subprocess.run(
+                        command,
+                        check=True,
+                        capture_output=True,
+                        text=True
                     )
 
-                    # Display results
-                    st.success(
-                        "Video pothole detection completed successfully!"
-                    )
+            except subprocess.CalledProcessError as e:
+             st.error("Video conversion failed.")
+             st.code(e.stderr[-2000:])
+             st.stop()
 
-                    st.subheader("Video Detection Results")
+            # Remove temporary AVI
+            temp_video_path.unlink(missing_ok=True)
 
-                    col1, col2, col3 = st.columns(3)
+            # Check final video
+            if (
+                not output_path.exists()
+                or output_path.stat().st_size == 0
+            ):
+                st.error("Final processed video is empty.")
+                st.stop()
 
-                    col1.metric(
-                        "Maximum Potholes in One Frame",
-                        max_pothole_count
-                    )
+            # Calculate average confidence
+            avg_confidence = (
+                sum(confidence_values)
+                / len(confidence_values)
+                if confidence_values
+                else None
+            )
 
-                    col2.metric(
-                        "Frames Processed",
-                        frame_count
-                    )
+            # Save results in SQLite
+            save_detection(
+                uploaded_video.name,
+                max_pothole_count,
+                avg_confidence,
+                output_path
+            )
 
-                    col3.metric(
-                        "Average Confidence",
-                        f"{avg_confidence:.2f}"
-                        if avg_confidence is not None
-                        else "N/A"
-                    )
+            # Display results
+            st.success(
+                "Video pothole detection completed successfully!"
+            )
 
-                    st.divider()
+            st.subheader("Video Detection Results")
 
-                    st.subheader("Processed Video")
+            col1, col2, col3 = st.columns(3)
 
-                    st.video(
-                        output_path.read_bytes(),
-                        format="video/mp4"
-                    )
+            col1.metric(
+                "Maximum Potholes in One Frame",
+                max_pothole_count
+            )
 
-                    st.success(
-                        f"Processed video saved at: {output_path}"
-                    )
+            col2.metric(
+                "Frames Processed",
+                frame_count
+            )
+
+            col3.metric(
+                "Average Confidence",
+                f"{avg_confidence:.2f}"
+                if avg_confidence is not None
+                else "N/A"
+            )
+
+            st.divider()
+
+            st.subheader("Processed Video")
+
+            st.video(
+                output_path.read_bytes(),
+                format="video/mp4"
+            )
+
+            st.success(
+                f"Processed video saved at: {output_path}"
+            )
                     # ==========================================
 # POTHOLE MAP
 # ==========================================
